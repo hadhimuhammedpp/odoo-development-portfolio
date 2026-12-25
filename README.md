@@ -1,60 +1,110 @@
 # Odoo Development Portfolio
 
-A collection of personal Odoo modules built to practise and demonstrate ERP customization and development.
+### Odoo 20 | Python | ERP Customization | Business Workflow Automation
 
-> **Status:** Portfolio preparation / review in progress. Module functionality, installation, and compatibility should be tested before production use.
+A collection of custom Odoo modules developed to explore, practise, and demonstrate ERP development, business process automation, and application customization.
+
+This portfolio showcases practical implementations using Python, Odoo ORM, XML views, business logic, model inheritance, reporting, and workflow customization.
+
+---
+
+## About This Portfolio
+
+This repository contains **11 custom Odoo modules**, covering different areas of ERP development.
+
+The projects demonstrate:
+
+- Custom Odoo model development and inheritance.
+- Business logic and workflow automation.
+- Relational fields and ORM operations.
+- Computed fields and data validation.
+- Wizards and server actions.
+- Sales, Purchase, Accounting, and Project customizations.
+- Website development using Odoo controllers and QWeb.
+- PDF and Excel report generation.
+- Access control and security configuration.
+
+---
 
 ## Modules
 
-| Technical module | Display name | Version | Dependencies |
+| # | Module | Description | Dependencies |
 |---|---|---|---|
-| `Related_sale_orders` | related sale orders | 20.0.0.0.0 | base, account, sale |
-| `due_amount_warning` | Due Amount Warning | 20.0.0.0.0 | base, sale |
-| `estate` | estate | 20.0.1.1 | base |
-| `hour_limit` | hour limit | 20.0.0.0.0 | base, project |
-| `learning_management` | Learning Management Software | 20.0.0.0.0 | base, sale, mail, contacts, crm, account, base_automation |
-| `lms_web_page` | LMS Web Page | 20.0.0.0.0 | base, website, learning_management |
-| `mandatory_attachment` | mandatory_attachment_for_po | 20.0.0.0.0 | base, purchase |
-| `material_request` | material request | 20.0.0.0.0 | base, purchase |
-| `product_management` | Product Management Software | 20.0.0.0.0 | base, purchase |
-| `sale_order_consolidation` | Sale Order Consolidation | 20.0.0.0.0 | base, sale |
-| `sale_order_task_creation` | sale order task creation | 20.0.0.0.0 | base, sale, project |
+| 01 | [Learning Management](addons/learning_management/) | Student enrollment, scholarships, batches, billing, and reports. | base, sale, mail, contacts, crm, account, base_automation |
+| 02 | [LMS Web Page](addons/lms_web_page/) | Website integration for enrollment and scholarship management. | base, website, learning_management |
+| 03 | [Material Request](addons/material_request/) | Material requests with purchase and internal transfer workflows. | base, purchase |
+| 04 | [Sale Order Consolidation](addons/sale_order_consolidation/) | Consolidating quotation lines into a selected quotation. | base, sale |
+| 05 | [Sale Order Task Creation](addons/sale_order_task_creation/) | Creating project tasks and subtasks from sales order lines. | base, sale, project |
+| 06 | [Related Sale Orders](addons/Related_sale_orders/) | Linking eligible sales orders to customer invoices. | base, account, sale |
+| 07 | [Due Amount Warning](addons/due_amount_warning/) | Customer outstanding amount warnings and sales order checks. | base, sale |
+| 08 | [Mandatory Attachment](addons/mandatory_attachment/) | Purchase order attachment validation based on configuration. | base, purchase |
+| 09 | [Product Management](addons/product_management/) | Computation of average product cost from confirmed purchase lines. | base, purchase |
+| 10 | [Hour Limit](addons/hour_limit/) | Daily timesheet hour limit validation for project tasks. | base, project |
+| 11 | [Estate](addons/estate/) | Estate module development and practice. | base |
+
+---
+
+## Technologies & Concepts
+
+### Backend Development
+- Python
+- Odoo ORM
+- Model Inheritance
+- Computed Fields
+- Constraints and Onchange Methods
+- Recordsets and Relational Fields
+
+### Odoo Framework
+- XML Views
+- Window Actions
+- Server Actions
+- Wizards
+- QWeb Templates
+- HTTP Controllers
+- Security Groups and Access Control
+
+### ERP Functional Areas
+- Sales Management
+- Purchase Management
+- Inventory Operations
+- Accounting Integration
+- Project Management
+- Student and Enrollment Management
+
+### Reporting & Database
+- PostgreSQL
+- SQL Queries
+- PDF Reports
+- Excel Reports
+- XlsxWriter
+
+### Website Development
+- HTML
+- CSS
+- JavaScript
+- Bootstrap
+- Odoo Website Framework
+
+---
+
+## Repository Structure
 
 ```text
-.
+odoo-development-portfolio/
+│
 ├── addons/
-│   ├── module_one/
-│   ├── module_two/
-│   └── ...
+│   ├── Related_sale_orders/
+│   ├── due_amount_warning/
+│   ├── estate/
+│   ├── hour_limit/
+│   ├── learning_management/
+│   ├── lms_web_page/
+│   ├── mandatory_attachment/
+│   ├── material_request/
+│   ├── product_management/
+│   ├── sale_order_consolidation/
+│   └── sale_order_task_creation/
+│
 ├── .gitignore
+├── LICENSE
 └── README.md
-```
-
-Each folder inside `addons/` is an individual Odoo add-on.
-
-## Requirements
-
-- Odoo version: check each module's manifest and dependencies.
-- PostgreSQL version: use the version supported by your Odoo installation.
-- Python dependencies: install any additional packages required by the individual modules.
-
-## Installation
-
-1. Clone this repository.
-2. Add the required module folder(s) to an Odoo add-ons path.
-3. Ensure the dependencies listed in each module's `__manifest__.py` are installed.
-4. Restart the Odoo server.
-5. Update the Apps list and install the required module.
-
-Exact installation and configuration steps may vary by Odoo version and module dependencies.
-
-## Notes
-
-- These are personal learning and development projects.
-- Review access rights, business logic, and configuration in a test database before use.
-- Do not use in production without appropriate testing.
-- Screenshots, detailed feature descriptions, and module-specific documentation will be added after functionality review.
-
-## License
-
-A repository-wide license has not yet been selected. Check the licensing of all included code and dependencies before making this repository public.
