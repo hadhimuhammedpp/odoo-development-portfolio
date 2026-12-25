@@ -1,54 +1,63 @@
 # Learning Management System (LMS)
 
-A custom Odoo module developed to manage student enrollments, courses, scholarships, batches, and billing operations.
+A custom Odoo 20 module developed to manage students, courses, enrollments, scholarships, batches, and billing operations for an educational institution.
 
 ## Features
 
 ### Student Management
-- Maintain student information.
-- Store student reference IDs.
-- Link student records with enrollments.
+- Maintain student details and reference IDs.
+- Validate student reference IDs.
+- Track student enrollments.
 
 ### Course and Enrollment Management
-- Manage course enrollments.
-- Track enrollment status.
-- Validate enrollment information.
-- Manage enrollment fees and due dates.
+- Manage courses using Odoo products.
+- Create and track student enrollments.
+- Manage enrollment statuses and due dates.
+- Validate course fees and enrollment dates.
 
 ### Scholarship Management
-- Create scholarships for enrollments.
-- Manage scholarship approval stages.
-- Validate discount amounts.
-- Track scholarship status.
+- Apply scholarships to student enrollments.
+- Manage multi-stage scholarship approvals.
+- Calculate approved scholarship discounts.
+- Apply approved discounts during invoice generation.
 
 ### Batch Management
 - Group enrollments into batches.
-- Configure batch capacity and course.
-- Track student counts and revenue.
+- Configure batch capacity and courses.
+- Track student counts and batch revenue.
+- Validate batch capacity and course assignments.
 
 ### Billing and Invoicing
-- Generate invoices for enrollments.
-- Manage batch billing.
-- Track invoicing status.
-- Support scheduled invoice generation.
+- Generate customer invoices for eligible enrollments.
+- Track invoice payment status.
+- Generate invoices automatically through scheduled actions.
+- Support batch billing operations.
 
 ### Reports
 - Generate LMS PDF reports.
 - Generate scholarship PDF reports.
-- Export LMS and scholarship data to Excel.
+- Export LMS and scholarship reports to Excel.
+
+### Access and Communication
+- Configure user access groups.
+- Use Odoo chatter and activity features.
+- Use email templates and scheduled actions.
 
 ## Odoo Concepts Used
 
 - Python and Odoo ORM
-- Model relationships
+- Model inheritance
+- Many2one, One2many, and Many2many relationships
 - Computed fields and onchange methods
 - Constraints and validations
-- Wizards
+- Wizards and transient models
 - Scheduled actions (Cron)
 - QWeb PDF reports
-- Excel reports
+- Excel report generation using XlsxWriter
+- SQL queries
 - Access rights and security groups
-- Email templates
+- Email templates and server actions
+- Odoo views, menus, and actions
 
 ## Dependencies
 
@@ -62,5 +71,5 @@ A custom Odoo module developed to manage student enrollments, courses, scholarsh
 
 ## Technical Information
 
-- Module name: `learning_management`
+- Module name: learning_management
 - Odoo version: 20.0
