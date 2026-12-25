@@ -108,3 +108,31 @@ odoo-development-portfolio/
 ├── .gitignore
 ├── LICENSE
 └── README.md
+
+```
+
+---
+
+## Installation
+
+1. Download this repository.
+2. Copy the required module from the `addons` folder.
+3. Add it to your Odoo add-ons directory.
+4. Restart the Odoo server.
+5. Open Odoo Apps, update the Apps List, and install the module.
+
+**Odoo Version:** 20
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+## Connect
+
+**GitHub:** [hadhimuhammedpp](https://github.com/hadhimuhammedpp)
+
+*Built with Python and Odoo.*
