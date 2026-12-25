@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    first menu-->
+    <record id="action_erp" model="ir.actions.act_window">
+        <field name="name">actions</field>
+        <field name="res_model">properties.properties</field>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_available_properties':True}</field>
+    </record>
+
+
+
+<!--list view-->
+    <record id="estate_property_list_view" model="ir.ui.view">
+        <field name="name">list_view</field>
+        <field name="model">properties.properties</field>
+        <field name="arch" type="xml">
+            <list default_order="name desc" decoration-success="status=='Offer recieved' or status=='Offer Accepted'"
+             decoration-bf="status=='Offer Accepted'" decoration-muted="status=='Sold'" >
+                <field name="name"/>
+                <field name="description"/>
+                <field name="property_address"/>
+                <field name="postal_code"/>
+                <field name="property_tags" widget="many2many_tags"/>
+                <field name="bedrooms" optional="true"/>
+                <field name="available_from" optional="hide" />
+                <field name="id"/>
+            </list>
+        </field>
+    </record>
+
+
+<!--form view-->
+    <record id="estate_property_form_view" model="ir.ui.view">
+        <field name="name">form_view</field>
+        <field name="model">properties.properties</field>
+        <field name="arch" type="xml">
+            <form string="test">
+                <header>
+                    <button name='sellbuttonaction' type="object" invisible="status == 'Sold'" string="sell"/>
+                    <button name='cancelbuttonaction'  type="object" invisible="status == 'Cancelled'" string="cancel"/>
+                    <field name="status" widget="statusbar" options="{'clickable': '1'}" />
+
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="property_tags" string="tags" widget="many2many_tags" options="{'color_field': 'color', 'on_tag_click':'edit_color'}"/>
+                    </group>
+
+                    <group>
+                        <group>
+                            <field name="postal_code"/>
+                            <field name="available_from" />
+                            <field name="property_types" options="{'no_create': true}"/>
+                        </group>
+                        <group>
+                            <field name="expected_price"/>
+                            <field name="selling_price"/>
+                            <field name="best_price"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="description">
+                            <group>
+                                <field name="description"/>
+                                <field name="bedrooms"/>
+                                <field name="living_area"/>
+                                <field name="facades"/>
+                                <field name="garage"/>
+                                <field name="gardens"/>
+                                <field name="garden_area" invisible="not gardens"/>
+                                <field name="garden_orientation" invisible="not gardens" />
+                                <field name="total_area"/>
+                                <field name="status"/>
+                            </group>
+                        </page>
+                        <page string="offers">
+                            <group>
+                                <list>
+                                    <field name="offer_id" readonly="status=='Offer Accepted' or status=='Sold' or status=='Offer recieved'" />
+                                </list>
+                            </group>
+                        </page>
+                        <page string="other info">
+                            <group>
+                                <field name="salesman"/>
+                                <field name="buyer"/>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!--    search and gruop by-->
+    <record id="estate_property_search" model="ir.ui.view">
+        <field name="name">search_view</field>
+        <field name="model">properties.properties</field>
+        <field name="arch" type="xml">
+            <search string="tests">
+                <field name="name"/>
+                <field name="postal_code"/>
+                <field name="living_area" string="living area" filter_domain="['|', ('living_area', '=', self), ('living_area', '>', self)]"/>
+                <filter name="not_active" domain="[('active', '=', 'false')]"/>
+                <filter name="available_properties" domain="['|',('status','=','new'),('status','=','offer_recieved')]"/>
+                <filter name="group_by" context="{'group_by':'postal_code', 'residual_visible':'True'}"/>
+            </search>
+        </field>
+    </record>
+
+
+
+</odoo>

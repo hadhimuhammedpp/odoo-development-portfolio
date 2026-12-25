@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="offers" model="ir.actions.act_window">
+        <field name="name">property offers</field>
+        <field name="res_model">offers.offers</field>
+        <field name="view_mode">list,kanban</field>
+    </record>
+
+    <record id="property_offers" model="ir.ui.view">
+            <field name="name">list_view</field>
+            <field name="model">offers.offers</field>
+            <field name="arch" type="xml">
+                <list editable="bottom" decoration-danger="status=='refused'" decoration-success="status=='accepted'" >
+                    <field name="price"/>
+                    <field name="property_type_id"/>
+                    <field name="partner_id"/>
+                    <field name="status" invisible="status=='accepted'"/>
+                    <field name="validity_date"/>
+                    <field name="deadline"/>
+                    <button name="approvebuttonaction" string="approve" type="object" invisible="status=='accepted'" icon="fa-check"/>
+                    <button name="rejectbuttonaction" string="reject" type="object" invisible="status=='accepted'" icon="fa-close"/>
+                </list>
+            </field>
+        </record>
+
+     <record id="offers_action" model="ir.actions.act_window">
+        <field name="name">property offers</field>
+        <field name="res_model">offers.offers</field>
+        <field name="view_mode">list</field>
+         <field name="domain">[('property_type_id', '=', active_id)]</field>
+     </record>
+</odoo>

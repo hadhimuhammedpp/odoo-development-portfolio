@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_form_view" model="ir.ui.view">
+        <field name="name">partner_form_view</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ignore_abnormal_invoice_date']" position="after">
+                <field name="active_credit_limit"/>
+                <field name="warning_amount" invisible="not active_credit_limit"/>
+                <field name="blocking_amount" invisible="not active_credit_limit"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

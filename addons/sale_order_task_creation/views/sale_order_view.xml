@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_view" model="ir.ui.view">
+        <field name="name">sale_form_view</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_term_id']" position="after" >
+                <field name="project" domain="[('partner_id', '=', partner_id)]"/>
+                <field name="check" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel']" position="after" >
+                <button name="create_task" type="object" string="Create Tasks"
+                        invisible="state in ['draft', 'sent', 'cancel']
+                        or not project"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

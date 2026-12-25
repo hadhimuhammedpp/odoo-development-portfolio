@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="requests_menu" model="ir.actions.act_window">
+        <field name="name">requests</field>
+        <field name="res_model">mr.requests</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <record id="requests_list_view" model="ir.ui.view">
+        <field name="name">requests_list_view</field>
+        <field name="model">mr.requests</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="request_id"/>
+                <field name="user_id"/>
+                <field name="date"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="requests_form_view" model="ir.ui.view">
+        <field name="name">requests_form_view</field>
+        <field name="model">mr.requests</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="submit_button" type="object" string="Submit" class="btn-primary" groups="material_request.group_mr_user"
+                            invisible="state in ['submitted','first_approved','approved','rejected']"/>
+                    <button name="first_approve_button" type="object" string="First Approve" class="btn-primary" groups="material_request.group_mr_manager"
+                            invisible="state in ['new','first_approved','approved','rejected']"/>
+                    <button name="approve_button" type="object" string="Approve" class="btn-primary"/>
+                    <!--invisible="state in ['submitted','new','approved','rejected']"  groups="material_request.group_mr_head"-->
+                    <button name="reject_button" type="object" string="reject" class="btn-danger" groups="material_request.group_mr_head"
+                            invisible="state in ['submitted','new','approved','rejected']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,submitted,first_approved,approved"/>
+                </header>
+                <sheet>
+                    <div name="button_box">
+                        <button name='purchase_orders' type="object" class="oe_stat_button" string="Purchase Orders">
+                            <field name='purchase_order_count' widget='statinfo' string="Purchase Orders"/>
+                        </button>
+                        <button name='internal_transfers' type="object" class="oe_stat_button" string="Internal Transfers">
+                            <field name="internal_transfer_count" widget="statinfo" string="Internal Transfers"/>
+                        </button>
+                    </div>
+                    <group>
+                        <h1>
+                            <field name="request_id"/>
+                        </h1>
+                    </group>
+                    <group>
+                        <field name="user_id" readonly="state == 'approved'"/>
+                        <field name="date" readonly="state == 'approved'"/>
+                        <field name="company_id" readonly="state == 'approved'"/>
+                    </group>
+                    <notebook>
+                        <page string="Request Lines">
+                            <field name="request_line_ids" readonly="state == 'approved'">
+                                <list editable="bottom">
+                                    <field name="material"/>
+                                    <field name="quantity"/>
+                                    <field name="po_it"/>
+                                    <field name="vendors" invisible="po_it == 'it'" widget="many2many_tags"/>
+                                    <field name="source" invisible="po_it == 'po'"/>
+                                    <column>
+                                        <field name="destination" invisible="po_it == 'po'" column_invisible="po_it == 'po'"/>
+                                    </column>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

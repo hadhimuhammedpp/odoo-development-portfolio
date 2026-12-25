@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+   <record id="res_config_settings_view_form_attachments" model="ir.ui.view">
+       <field name="name">res.config.settings.view.form.attachments</field>
+       <field name="model">res.config.settings</field>
+       <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+       <field name="arch" type="xml">
+           <xpath expr="//app[@name='purchase']" position="inside">
+               <block title="Purchase Attachments">
+                   <setting string="Require Attachment" help="Select this to enable the attachment mandatory requirement" company_dependent="1">
+                       <field name="require_attachments"/>
+                   </setting>
+               </block>
+           </xpath>
+       </field>
+   </record>
+</odoo>
+
+

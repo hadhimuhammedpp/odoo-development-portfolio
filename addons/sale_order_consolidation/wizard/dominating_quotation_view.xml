@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dominating_wizard_wizard_form" model="ir.ui.view">
+        <field name="name">dominating.quotation.wizard.form</field>
+        <field name="model">dominating.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+
+                <group>
+                    <field name="dominating_quotation_id"/>
+                </group>
+                <field name="quotation_ids" readonly="1"/>
+                <footer>
+                    <button name="action_merge_quotations" string="Merge Quotations" type="object" class="btn-primary"/>
+
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="main_menu" name="Material Request"/>
+    <menuitem id="requests_menuu" name="Requests" parent="main_menu" action="requests_menu"/>
+    <menuitem id="materials_menuu" name="Materials" parent="main_menu" action="materials_menu"/>
+</odoo>

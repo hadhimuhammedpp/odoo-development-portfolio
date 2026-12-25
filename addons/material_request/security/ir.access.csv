@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_requests_user,user_access,mr.requests,group_mr_user,crud,
+access_requests_manager,manager_access,mr.requests,group_mr_manager,crud,
+access_requests_head,head_access,mr.requests,group_mr_head,crud,
+access_request_line_user,line_user_access,mr.requests.line,group_mr_user,crud,
+access_request_line_manager,line_manager_access,mr.requests.line,group_mr_manager,crud,
+access_request_line_head,line_head_access,mr.requests.line,group_mr_head,crud,

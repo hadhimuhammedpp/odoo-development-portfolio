@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="new_demo_menu_root" name="estate"/>
+
+    <menuitem id="new_demo_menu_roott" name="advertisement" parent="new_demo_menu_root"/>
+    <menuitem id="new_demo_menu" name="properties" parent="new_demo_menu_roott" action="action_erp"/>
+
+    <menuitem id="second_menu_root" name="settings" parent="new_demo_menu_root"/>
+    <menuitem id="second_menu" name="property_types" parent="second_menu_root" action="action_erp_second"/>
+    <menuitem id="second_menu_tags" name="property_tags" parent="second_menu_root" action="action_erp_second_tag"/>
+
+</odoo>
