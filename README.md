@@ -8,8 +8,17 @@ A collection of personal Odoo modules built to practise and demonstrate ERP cust
 
 | Technical module | Display name | Version | Dependencies |
 |---|---|---|---|
-| `Related_sale_orders` | related sale orders | 20.0.0.0.0 | base, account, sale |\n| `due_amount_warning` | Due Amount Warning | 20.0.0.0.0 | base, sale |\n| `estate` | estate | 20.0.1.1 | base |\n| `hour_limit` | hour limit | 20.0.0.0.0 | base, project |\n| `learning_management` | Learning Management Software | 20.0.0.0.0 | base, sale, mail, contacts, crm, account, base_automation |\n| `lms_web_page` | LMS Web Page | 20.0.0.0.0 | base, website, learning_management |\n| `mandatory_attachment` | mandatory_attachment_for_po | 20.0.0.0.0 | base, purchase |\n| `material_request` | material request | 20.0.0.0.0 | base, purchase |\n| `product_management` | Product Management Software | 20.0.0.0.0 | base, purchase |\n| `sale_order_consolidation` | Sale Order Consolidation | 20.0.0.0.0 | base, sale |\n| `sale_order_task_creation` | sale order task creation | 20.0.0.0.0 | base, sale, project |\n
-## Repository structure
+| `Related_sale_orders` | related sale orders | 20.0.0.0.0 | base, account, sale |
+| `due_amount_warning` | Due Amount Warning | 20.0.0.0.0 | base, sale |
+| `estate` | estate | 20.0.1.1 | base |
+| `hour_limit` | hour limit | 20.0.0.0.0 | base, project |
+| `learning_management` | Learning Management Software | 20.0.0.0.0 | base, sale, mail, contacts, crm, account, base_automation |
+| `lms_web_page` | LMS Web Page | 20.0.0.0.0 | base, website, learning_management |
+| `mandatory_attachment` | mandatory_attachment_for_po | 20.0.0.0.0 | base, purchase |
+| `material_request` | material request | 20.0.0.0.0 | base, purchase |
+| `product_management` | Product Management Software | 20.0.0.0.0 | base, purchase |
+| `sale_order_consolidation` | Sale Order Consolidation | 20.0.0.0.0 | base, sale |
+| `sale_order_task_creation` | sale order task creation | 20.0.0.0.0 | base, sale, project |
 
 ```text
 .
